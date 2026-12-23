@@ -20,9 +20,11 @@
 };
 
 // nice!view CS moved off P0.06 (D1), which the Aurora Corne uses for RGB data.
-// CS is bodge-wired to P0.31 (silkscreen "031", Pro Micro D21) on both halves.
+// CS is bodge-wired to P0.29 (silkscreen "029", Pro Micro D20) on both halves.
+// Note: P0.31 ("031") is NOT free - the PCB labels it "LR" (handedness pin,
+// tied to VCC/GND), so it can't be used for CS.
 &nice_view_spi {
-    cs-gpios = <&pro_micro 21 GPIO_ACTIVE_HIGH>;
+    cs-gpios = <&pro_micro 20 GPIO_ACTIVE_HIGH>;
 };
 
 #define DEFAULT 0
