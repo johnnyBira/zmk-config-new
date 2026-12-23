@@ -1,0 +1,15 @@
+description: |
+  Pass-through LED strip that forwards to a real strip, but replaces the
+  pixels with a Swedish flag while the flag is enabled.
+
+compatible: "zmk,swe-flag-strip"
+
+properties:
+  led-strip:
+    type: phandle
+    required: true
+    description: The real LED strip to forward to.
+  chain-length:
+    type: int
+    required: true
+    description: Number of LEDs (must match the real strip).

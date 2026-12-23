@@ -1,0 +1,5 @@
+description: Global behavior that turns the Swedish flag on (param 1) or off (param 0)
+
+compatible: "zmk,behavior-swe-flag"
+
+include: one_param.yaml

@@ -19,6 +19,29 @@
     chain-length = <21>; // 21 per-key RGB LEDs per half (underglow bypassed via JP2)
 };
 
+// Swedish flag while the SWERTY layer is active (see src/swe_flag.c).
+// Underglow draws into swe_flag_strip, which forwards to the real strip
+// unless the flag is on. Layer index is CONFIG_ZMK_SWE_FLAG_LAYER (default 1).
+/ {
+    chosen {
+        zmk,underglow = &swe_flag_strip;
+    };
+
+    swe_flag_strip: swe_flag_strip {
+        compatible = "zmk,swe-flag-strip";
+        led-strip = <&led_strip>;
+        chain-length = <21>;
+    };
+
+    behaviors {
+        // Node name must be <= 8 chars: it is sent by name to the right half.
+        sweflag: sweflag {
+            compatible = "zmk,behavior-swe-flag";
+            #binding-cells = <1>;
+        };
+    };
+};
+
 // nice!view CS moved off P0.06 (D1), which the Aurora Corne uses for RGB data.
 // CS is bodge-wired to P0.29 (silkscreen "029", Pro Micro D20) on both halves.
 // Note: P0.31 ("031") is NOT free - the PCB labels it "LR" (handedness pin,

@@ -1,0 +1,22 @@
+config ZMK_SWE_FLAG
+    bool "Draw a Swedish flag on the per-key RGB while a given layer is active"
+    default y
+    depends on DT_HAS_ZMK_SWE_FLAG_STRIP_ENABLED && DT_HAS_ZMK_BEHAVIOR_SWE_FLAG_ENABLED
+    depends on ZMK_RGB_UNDERGLOW
+
+if ZMK_SWE_FLAG
+
+config ZMK_SWE_FLAG_LAYER
+    int "Layer index that shows the flag (checked on the central half)"
+    default 1
+
+config ZMK_SWE_FLAG_BRIGHTNESS
+    int "Flag brightness in percent"
+    range 1 100
+    default 15
+
+config ZMK_SWE_FLAG_RESYNC_DELAY_MS
+    int "Delay before re-sending flag state after a peripheral (re)connects"
+    default 3000
+
+endif
